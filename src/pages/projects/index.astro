@@ -1,0 +1,119 @@
+---
+import { ArrowLeft, FolderGit2, Search } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { profile } from '@/data/profile';
+import { getAllProjectTags, getSortedProjects } from '@/utils/projects';
+import { withBase } from '@/utils/paths';
+
+const projects = await getSortedProjects();
+const tags = getAllProjectTags(projects);
+---
+
+<BaseLayout
+  title={`Projects — ${profile.name}`}
+  description={`Selected engineering repositories and case studies by ${profile.name}.`}
+>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10" data-project-filter-root>
+    <!-- Back Link + Title -->
+    <div class="space-y-4 border-b border-[var(--border-muted)] pb-6" data-reveal>
+      <a
+        href={withBase('/')}
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--accent-blue)]"
+      >
+        <ArrowLeft class="h-3.5 w-3.5" />
+        <span>Back to overview</span>
+      </a>
+
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <FolderGit2 class="h-5 w-5 text-[var(--fg-muted)]" />
+            <h1 class="text-2xl font-bold tracking-tight text-[var(--fg-default)]">
+              Repositories & Case Studies
+            </h1>
+          </div>
+          <p class="mt-1 text-sm text-[var(--fg-muted)]">
+            Filter by tag or search across {projects.length} modular project write-ups.
+          </p>
+        </div>
+
+        <p class="font-mono text-xs text-[var(--fg-muted)]">
+          Showing <span class="font-semibold text-[var(--fg-default)]" data-visible-count>{projects.length}</span> of {projects.length}
+        </p>
+      </div>
+
+      <!-- Search + Tag Filters -->
+      <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+        <div class="relative w-full sm:max-w-xs">
+          <Search class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--fg-subtle)]" />
+          <input
+            type="search"
+            data-project-search
+            placeholder="Find a repository..."
+            aria-label="Filter repositories by keyword"
+            class="w-full rounded-md border border-[var(--border-default)] bg-[var(--bg-inset)] py-1.5 pr-3 pl-8 text-xs text-[var(--fg-default)] placeholder:text-[var(--fg-subtle)] focus:border-[var(--border-accent)] focus:outline-none"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by category or technology tag">
+          <button
+            type="button"
+            data-filter-tag="all"
+            data-active="true"
+            class="rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-default)] data-[active=true]:border-[var(--accent-blue)] data-[active=true]:bg-[var(--accent-blue-bg)] data-[active=true]:text-[var(--accent-blue)] cursor-pointer"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter-tag="Software & AI"
+            data-active="false"
+            class="rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-default)] data-[active=true]:border-[var(--accent-green)] data-[active=true]:bg-[var(--accent-green-bg)] data-[active=true]:text-[var(--accent-green)] cursor-pointer"
+          >
+            Software &amp; AI
+          </button>
+          <button
+            type="button"
+            data-filter-tag="Game Dev"
+            data-active="false"
+            class="rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-default)] data-[active=true]:border-[var(--accent-purple)] data-[active=true]:bg-[var(--accent-purple-bg)] data-[active=true]:text-[var(--accent-purple)] cursor-pointer"
+          >
+            Game Dev
+          </button>
+          {
+            tags.map((tag) => (
+              <button
+                type="button"
+                data-filter-tag={tag}
+                data-active="false"
+                class="rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-default)] data-[active=true]:border-[var(--accent-blue)] data-[active=true]:bg-[var(--accent-blue-bg)] data-[active=true]:text-[var(--accent-blue)] cursor-pointer"
+              >
+                {tag}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Grid -->
+    <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {
+        projects.map((project, index) => (
+          <ProjectCard project={project} delayMs={index * 45} />
+        ))
+      }
+    </div>
+
+    <!-- Empty Filter State -->
+    <div
+      data-empty-projects
+      class="mt-8 hidden rounded-lg border border-dashed border-[var(--border-default)] bg-[var(--bg-surface)] p-10 text-center"
+    >
+      <p class="font-mono text-sm text-[var(--fg-default)]">No matching repositories found.</p>
+      <p class="mt-1 text-xs text-[var(--fg-muted)]">Try clearing the search query or selecting "All".</p>
+    </div>
+  </main>
+</BaseLayout>
+

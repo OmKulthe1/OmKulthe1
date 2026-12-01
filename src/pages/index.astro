@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProfileSidebar from '@/components/ProfileSidebar.astro';
+import HeroReadme from '@/components/HeroReadme.astro';
+import HighlightsStrip from '@/components/HighlightsStrip.astro';
+import PinnedProjects from '@/components/PinnedProjects.astro';
+import ExperienceSection from '@/components/ExperienceSection.astro';
+import SkillsSection from '@/components/SkillsSection.astro';
+import EducationSection from '@/components/EducationSection.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[272px_minmax(0,1fr)] xl:gap-10">
+      <ProfileSidebar />
+
+      <div class="min-w-0 space-y-12">
+        <HeroReadme />
+        {siteConfig.showHighlightsStrip && <HighlightsStrip />}
+        <PinnedProjects />
+        <ExperienceSection />
+        <SkillsSection />
+        <EducationSection />
+        <ContactSection />
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+

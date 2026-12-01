@@ -1,0 +1,161 @@
+---
+import { Search, X } from '@lucide/astro';
+import { profile } from '@/data/profile';
+import { siteConfig } from '@/config/site';
+import { getSortedProjects } from '@/utils/projects';
+import { withBase } from '@/utils/paths';
+
+const projects = await getSortedProjects();
+
+interface PaletteItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  group: 'Navigation' | 'Projects' | 'Actions';
+  href?: string;
+  action?: 'toggle-theme' | 'copy-email' | 'print-cv';
+  keywords: string;
+}
+
+const items: PaletteItem[] = [
+  {
+    id: 'nav-overview',
+    title: 'Go to Overview',
+    subtitle: 'Profile, README & highlights',
+    group: 'Navigation',
+    href: withBase('/'),
+    keywords: 'home overview readme profile',
+  },
+  {
+    id: 'nav-projects',
+    title: 'Go to All Projects',
+    subtitle: `Browse ${projects.length} repositories & case studies`,
+    group: 'Navigation',
+    href: withBase('/projects'),
+    keywords: 'projects repositories portfolio code',
+  },
+  {
+    id: 'nav-experience',
+    title: 'Go to Experience Log',
+    subtitle: 'Work history & engineering milestones',
+    group: 'Navigation',
+    href: withBase('/#experience'),
+    keywords: 'experience work jobs career timeline',
+  },
+  {
+    id: 'nav-skills',
+    title: 'Go to Technical Stack',
+    subtitle: 'Languages, frameworks & infrastructure',
+    group: 'Navigation',
+    href: withBase('/#skills'),
+    keywords: 'skills stack languages tech',
+  },
+  {
+    id: 'nav-education',
+    title: 'Go to Education & Credentials',
+    subtitle: 'Degrees and certifications',
+    group: 'Navigation',
+    href: withBase('/#education'),
+    keywords: 'education university certifications degree',
+  },
+  {
+    id: 'nav-contact',
+    title: 'Go to Contact',
+    subtitle: `Email ${profile.email} or open social links`,
+    group: 'Navigation',
+    href: withBase('/#contact'),
+    keywords: 'contact email hire social',
+  },
+  ...projects.map((project) => ({
+    id: `proj-${project.id}`,
+    title: project.data.title,
+    subtitle: `${project.data.primaryLanguage} · ${project.data.summary}`,
+    group: 'Projects' as const,
+    href: withBase(`/projects/${project.id}`),
+    keywords: `${project.data.title} ${project.data.primaryLanguage} ${project.data.tags.join(' ')}`,
+  })),
+  {
+    id: 'act-theme',
+    title: 'Toggle Color Theme',
+    subtitle: 'Switch between GitHub Dark & Light mode',
+    group: 'Actions',
+    action: 'toggle-theme',
+    keywords: 'theme dark light mode color',
+  },
+  {
+    id: 'act-email',
+    title: 'Copy Email Address',
+    subtitle: profile.email,
+    group: 'Actions',
+    action: 'copy-email',
+    keywords: 'copy email address contact',
+  },
+  {
+    id: 'act-print',
+    title: siteConfig.resumePdfPath ? 'Download Resume PDF' : 'Print / Save Resume as PDF',
+    subtitle: siteConfig.resumePdfPath ? 'Open resume.pdf' : 'Open clean A4 print stylesheet',
+    group: 'Actions',
+    ...(siteConfig.resumePdfPath
+      ? { href: withBase(siteConfig.resumePdfPath) }
+      : { action: 'print-cv' as const }),
+    keywords: 'print pdf download cv resume export',
+  },
+];
+---
+
+<div
+  id="command-palette"
+  class="no-print fixed inset-0 z-50 hidden items-start justify-center bg-black/60 px-4 pt-16 backdrop-blur-xs sm:pt-24"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cmd-palette-label"
+>
+  <div
+    class="animate-modal-enter w-full max-w-xl overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xl"
+    data-cmd-panel
+  >
+    <!-- Input Row -->
+    <div class="flex items-center gap-2.5 border-b border-[var(--border-muted)] bg-[var(--bg-inset)] px-3.5 py-2.5">
+      <Search class="h-4 w-4 shrink-0 text-[var(--fg-muted)]" />
+      <label id="cmd-palette-label" for="cmd-palette-input" class="sr-only">
+        Search projects, sections, and quick actions
+      </label>
+      <input
+        id="cmd-palette-input"
+        type="text"
+        placeholder="Jump to a project, section, or action..."
+        autocomplete="off"
+        class="w-full bg-transparent text-sm text-[var(--fg-default)] placeholder:text-[var(--fg-subtle)] focus:outline-none"
+      />
+      <button
+        type="button"
+        data-cmd-close
+        aria-label="Close command palette"
+        class="rounded p-1 text-[var(--fg-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--fg-default)] cursor-pointer"
+      >
+        <X class="h-4 w-4" />
+      </button>
+    </div>
+
+    <!-- Results List -->
+    <div id="cmd-palette-results" class="max-h-80 overflow-y-auto p-2"></div>
+
+    <!-- Footer Hints -->
+    <div
+      class="flex items-center justify-between border-t border-[var(--border-muted)] bg-[var(--bg-inset)] px-3.5 py-2 font-mono text-[11px] text-[var(--fg-subtle)]"
+    >
+      <div class="flex items-center gap-3">
+        <span><kbd class="rounded border border-[var(--border-muted)] px-1">↑↓</kbd> navigate</span>
+        <span><kbd class="rounded border border-[var(--border-muted)] px-1">↵</kbd> select</span>
+      </div>
+      <span><kbd class="rounded border border-[var(--border-muted)] px-1">esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<script
+  id="cmd-palette-data"
+  type="application/json"
+  set:html={JSON.stringify({ items, email: profile.email })}
+/>
+

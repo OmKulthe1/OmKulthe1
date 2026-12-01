@@ -1,0 +1,43 @@
+---
+import { Award, Gamepad2, Trophy, Users } from '@lucide/astro';
+import { profile } from '@/data/profile';
+
+const accentClasses: Record<string, string> = {
+  purple: 'border-[var(--accent-purple)]/30 bg-[var(--accent-purple-bg)] text-[var(--accent-purple)]',
+  blue: 'border-[var(--accent-blue)]/30 bg-[var(--accent-blue-bg)] text-[var(--accent-blue)]',
+  amber: 'border-[var(--accent-amber)]/30 bg-[var(--accent-amber-bg)] text-[var(--accent-amber)]',
+  green: 'border-[var(--accent-green)]/30 bg-[var(--accent-green-bg)] text-[var(--accent-green)]',
+};
+---
+
+<section class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Key milestones and highlights">
+  {
+    profile.milestones.map((item, idx) => (
+      <div
+        class="gh-card gh-card-interactive gh-card-spotlight p-4"
+        data-reveal
+        style={`--reveal-delay: ${60 + idx * 45}ms;`}
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span
+            class:list={[
+              'flex h-7 w-7 items-center justify-center rounded-md border',
+              accentClasses[item.accent] ?? accentClasses.blue,
+            ]}
+          >
+            {item.icon === 'gamepad' && <Gamepad2 class="h-3.5 w-3.5" />}
+            {item.icon === 'users' && <Users class="h-3.5 w-3.5" />}
+            {item.icon === 'trophy' && <Trophy class="h-3.5 w-3.5" />}
+            {item.icon === 'award' && <Award class="h-3.5 w-3.5" />}
+          </span>
+        </div>
+
+        <p class="mt-3 font-mono text-base font-bold tracking-tight text-[var(--fg-default)]">
+          {item.value}
+        </p>
+        <p class="mt-0.5 text-xs font-medium text-[var(--fg-secondary)]">{item.label}</p>
+        <p class="mt-0.5 text-[11px] text-[var(--fg-subtle)]">{item.sublabel}</p>
+      </div>
+    ))
+  }
+</section>

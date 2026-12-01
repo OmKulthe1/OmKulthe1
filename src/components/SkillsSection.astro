@@ -1,0 +1,55 @@
+---
+import SectionHeading from '@/components/SectionHeading.astro';
+import { skillCategories } from '@/data/skills';
+import { getLanguageColor } from '@/config/site';
+---
+
+<section id="skills" class="space-y-4">
+  <SectionHeading
+    title="Technical Stack"
+    subtitle="Languages, frameworks, game engines, AI/ML tools, and CS fundamentals."
+    count={skillCategories.length}
+  />
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {
+      skillCategories.map((category, idx) => {
+        const spanFull =
+          skillCategories.length % 2 === 1 && idx === skillCategories.length - 1;
+        return (
+          <div
+            class:list={[
+              'gh-card gh-card-spotlight p-5',
+              spanFull && 'sm:col-span-2',
+            ]}
+            data-reveal
+            style={`--reveal-delay: ${idx * 55}ms;`}
+          >
+            <h3 class="text-sm font-semibold text-[var(--fg-default)]">{category.title}</h3>
+            <p class="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
+              {category.description}
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              {category.items.map((item) => (
+                <span class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-inset)] px-2.5 py-1 text-xs text-[var(--fg-secondary)] transition-colors hover:border-[var(--fg-subtle)] hover:text-[var(--fg-default)]">
+                  {item.colorKey && (
+                    <span
+                      class="h-2 w-2 rounded-full"
+                      style={`background-color: ${getLanguageColor(item.colorKey)};`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span class="font-medium">{item.name}</span>
+                  {item.note && (
+                    <span class="font-mono text-[10px] text-[var(--fg-subtle)]">· {item.note}</span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>

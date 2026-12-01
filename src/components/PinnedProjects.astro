@@ -1,0 +1,32 @@
+---
+import SectionHeading from '@/components/SectionHeading.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getFeaturedProjects, getSortedProjects } from '@/utils/projects';
+import { withBase } from '@/utils/paths';
+
+const [featured, allProjects] = await Promise.all([
+  getFeaturedProjects(),
+  getSortedProjects(),
+]);
+
+const displayProjects = featured.length > 0 ? featured : allProjects.slice(0, 4);
+---
+
+<section id="projects" class="space-y-4">
+  <SectionHeading
+    title="Pinned Projects"
+    subtitle="Featured software, AI automation, and game development builds — click any project for details."
+    count={allProjects.length}
+    actionLabel="View all"
+    actionHref={withBase('/projects')}
+  />
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {
+      displayProjects.map((project, index) => (
+        <ProjectCard project={project} delayMs={index * 60} />
+      ))
+    }
+  </div>
+</section>
+

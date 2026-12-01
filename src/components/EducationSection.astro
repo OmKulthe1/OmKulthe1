@@ -1,0 +1,120 @@
+---
+import { Award, GraduationCap, Trophy } from '@lucide/astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { achievements, certifications, education } from '@/data/education';
+---
+
+<section id="education" class="space-y-5">
+  <SectionHeading
+    title="Education, Achievements & Certifications"
+    subtitle="Academic foundation, competition wins, and verified credentials."
+  />
+
+  <!-- Academic Education -->
+  <div class="space-y-4">
+    {
+      education.map((edu, idx) => (
+        <article
+          class="gh-card gh-card-spotlight p-5"
+          data-reveal
+          style={`--reveal-delay: ${idx * 55}ms;`}
+        >
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex items-start gap-3">
+              <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-muted)] bg-[var(--bg-inset)] text-[var(--accent-blue)]">
+                <GraduationCap class="h-4 w-4" />
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-[var(--fg-default)] sm:text-[15px]">
+                  {edu.degree}
+                </h3>
+                <p class="mt-0.5 text-xs text-[var(--fg-secondary)]">
+                  {edu.institution} · <span class="text-[var(--fg-muted)]">{edu.location}</span>
+                </p>
+              </div>
+            </div>
+            <span class="shrink-0 rounded border border-[var(--border-muted)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-[11px] text-[var(--fg-muted)]">
+              {edu.period}
+            </span>
+          </div>
+
+          <ul class="mt-3.5 space-y-1.5 text-xs leading-relaxed text-[var(--fg-muted)] sm:text-[13px]">
+            {edu.highlights.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--fg-subtle)]" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Achievements & Certifications Grid -->
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <!-- Achievements -->
+    <div class="gh-card gh-card-spotlight p-5" data-reveal style="--reveal-delay: 60ms;">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <Trophy class="h-4 w-4 text-[var(--accent-amber)]" />
+          <h3 class="text-sm font-semibold text-[var(--fg-default)]">Achievements</h3>
+        </div>
+        <span class="font-mono text-[11px] text-[var(--fg-subtle)]">{achievements.length}</span>
+      </div>
+
+      <ul class="mt-3.5 divide-y divide-[var(--border-muted)]">
+        {
+          achievements.map((item) => (
+            <li class="py-2.5 first:pt-0 last:pb-0">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs font-medium text-[var(--fg-default)] sm:text-[13px]">
+                  {item.title}
+                </p>
+                {item.tag && (
+                  <span class="shrink-0 rounded-full border border-[var(--border-default)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-[10px] text-[var(--fg-muted)]">
+                    {item.tag}
+                  </span>
+                )}
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">{item.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Certifications -->
+    <div class="gh-card gh-card-spotlight p-5" data-reveal style="--reveal-delay: 100ms;">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <Award class="h-4 w-4 text-[var(--accent-green)]" />
+          <h3 class="text-sm font-semibold text-[var(--fg-default)]">Certifications</h3>
+        </div>
+        <span class="font-mono text-[11px] text-[var(--fg-subtle)]">{certifications.length}</span>
+      </div>
+
+      <ul class="mt-3.5 divide-y divide-[var(--border-muted)]">
+        {
+          certifications.map((cert) => (
+            <li class="flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+              <div>
+                <p class="text-xs font-medium text-[var(--fg-default)] sm:text-[13px]">
+                  {cert.name}
+                </p>
+                {cert.issuer && (
+                  <p class="mt-0.5 text-[11px] text-[var(--fg-muted)]">{cert.issuer}</p>
+                )}
+              </div>
+              {cert.highlight && (
+                <span class="shrink-0 rounded-full border border-[var(--accent-green)]/40 bg-[var(--accent-green-bg)] px-2 py-0.5 font-mono text-[10px] text-[var(--accent-green)]">
+                  Verified
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

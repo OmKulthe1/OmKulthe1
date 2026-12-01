@@ -1,0 +1,84 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/global.css';
+import { profile } from '@/data/profile';
+import { siteConfig } from '@/config/site';
+import { withBase } from '@/utils/paths';
+import { getSortedProjects } from '@/utils/projects';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import CommandPalette from '@/components/CommandPalette.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = profile.seo.title, description = profile.seo.description } = Astro.props;
+const projects = await getSortedProjects();
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+---
+
+<!doctype html>
+<html lang="en" data-theme={siteConfig.defaultTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <!-- Prevent theme & animation flash on load and View Transitions -->
+    <script is:inline define:vars={{ defaultTheme: siteConfig.defaultTheme }}>
+      (function () {
+        const key = 'gh-resume-theme';
+        const apply = () => {
+          document.documentElement.classList.add('js-enabled');
+          let saved = null;
+          try {
+            saved = localStorage.getItem(key);
+          } catch {}
+          document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : defaultTheme;
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
+
+    <ClientRouter />
+  </head>
+
+  <body class="relative flex min-h-screen flex-col overflow-x-hidden">
+    <!-- Subtle Ambient GitHub Grid Backdrop -->
+    <div
+      class="no-print gh-grid-bg pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px]"
+      aria-hidden="true"
+    ></div>
+
+    <Header projectCount={projects.length} />
+
+    <div class="flex-1">
+      <slot />
+    </div>
+
+    <Footer />
+
+    {siteConfig.showCommandPalette && <CommandPalette />}
+
+    <script>
+      import '@/scripts/client';
+    </script>
+  </body>
+</html>
+
