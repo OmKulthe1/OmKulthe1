@@ -1,90 +1,16 @@
-# GitHub-Themed Modular Resume (Astro + Tailwind CSS)
+# 💫 About Me:
+🎯Currently learning:<br>🎮Game Development fundamentals<br>🌍Web Dev frameworks<br>📲Cross Platform App Development
 
-A minimalist, responsive, static-first resume and project portfolio built with **Astro 6** and **Tailwind CSS v4**, styled after GitHub Primer Dark & Light themes and engineered specifically for **100% free GitHub Pages** hosting.
 
-## Features
+## 🌐 Socials:
+[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/@omkulthee) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/@omkulthee) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/@omkulthee) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:omkulthe90@gmail.com) 
 
-- **100% Static (`output: 'static'`)**: Zero SSR adapters, zero databases, zero external APIs or rate limits.
-- **GitHub Primer Aesthetic**: Authentic Dark Default (`#0d1117`) and Light Default (`#ffffff`) themes with instant zero-flash persistence.
-- **Tasteful Motion**: Astro View Transitions (`<ClientRouter />`), IntersectionObserver scroll reveals (`prefers-reduced-motion` aware), subtle cursor-tracking card spotlights, and interactive status indicators.
-- **Keyboard Command Palette (`⌘K` / `Ctrl+K` / `/`)**: Instantly jump to sections, search projects, copy your email, toggle themes, or export a PDF.
-- **Print-Ready CV Stylesheet**: Built-in `@media print` A4 formatting (`Save PDF`), or drop a static `public/resume.pdf` file and point `siteConfig.resumePdfPath` to it.
-- **Subpath-Safe Routing**: Every link and asset uses `withBase()` so it works seamlessly at both `https://username.github.io/` and `https://username.github.io/repo-name/`.
-
----
-
-## Modular Content Structure
-
-Update your information without touching UI component code:
-
-| File / Folder | Purpose |
-| :--- | :--- |
-| [`src/data/profile.ts`](src/data/profile.ts) | Name, handle, role, bio, availability status, email, social links, SEO metadata |
-| [`src/data/experience.ts`](src/data/experience.ts) | Work history commit timeline (roles, companies, periods, achievements, stack) |
-| [`src/data/skills.ts`](src/data/skills.ts) | Categorized technical stack & engineering practices |
-| [`src/data/education.ts`](src/data/education.ts) | Degrees and technical certifications |
-| [`src/content/projects/*.md`](src/content/projects/) | Project cards + full Markdown case study pages |
-| [`src/config/site.ts`](src/config/site.ts) | Feature toggles (theme default, command palette, graph, PDF path) & language colors |
-
-### Adding a New Project
-
-Create a new Markdown file in `src/content/projects/my-project.md`:
-
-```md
----
-title: "my-project"
-summary: "Short 1-2 sentence summary shown on the repository card."
-featured: true
-order: 1
-status: "Public" # Public | Active | OSS | Archived
-year: "2026"
-role: "Creator"
-primaryLanguage: "TypeScript"
-tags: ["TypeScript", "Astro"]
-repoUrl: "https://github.com/username/my-project"
-liveUrl: "https://example.com"
-metrics:
-  - label: "Latency"
-    value: "12 ms"
----
-
-## Overview
-
-Write your architecture notes, benchmarks, and code snippets in standard Markdown.
-```
-
-Projects with `featured: true` automatically appear in **Pinned Repositories** on the home page, while all projects appear on `/projects` with live search and tag filtering.
+# 💻 Tech Stack:
+![C](https://img.shields.io/badge/c-%2300599C.svg?style=flat&logo=c&logoColor=white) ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=flat&logo=csharp&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=flat&logo=c%2B%2B&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=flat&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat&logo=javascript&logoColor=%23F7DF1E) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=flat&logo=openjdk&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=flat&logo=unity&logoColor=white) ![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=flat&logo=Arduino&logoColor=white) ![Itch.io](https://img.shields.io/badge/Itch-%23FF0B34.svg?style=flat&logo=Itch.io&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=flat&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=flat&logo=github&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-%23D00000.svg?style=flat&logo=Keras&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=flat&logo=Matplotlib&logoColor=black) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=flat&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=flat&logo=numpy&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=flat&logo=scikit-learn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=flat&logo=TensorFlow&logoColor=white) ![Adobe](https://img.shields.io/badge/adobe-%23FF0000.svg?style=flat&logo=adobe&logoColor=white) ![Adobe Creative Cloud](https://img.shields.io/badge/Adobe%20Creative%20Cloud-DA1F26.svg?style=flat&logo=Adobe%20Creative%20Cloud&logoColor=white) ![Adobe Photoshop](https://img.shields.io/badge/adobe%20photoshop-%2331A8FF.svg?style=flat&logo=adobe%20photoshop&logoColor=white) ![Adobe Premiere Pro](https://img.shields.io/badge/Adobe%20Premiere%20Pro-9999FF.svg?style=flat&logo=Adobe%20Premiere%20Pro&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=flat&logo=postgresql&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=flat&logo=mysql&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=flat&logo=flask&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=flat&logo=Flutter&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=flat&logo=node.js&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=flat&logo=next.js&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=flat&logo=react&logoColor=%2361DAFB) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=flat&logo=vite&logoColor=white) ![Web3.js](https://img.shields.io/badge/web3.js-F16822?style=flat&logo=web3.js&logoColor=white) ![nVIDIA](https://img.shields.io/badge/cuda-000000.svg?style=flat&logo=nVIDIA&logoColor=green) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=flat&logo=amazon-aws&logoColor=white) ![PowerShell](https://img.shields.io/badge/PowerShell-%235391FE.svg?style=flat&logo=powershell&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=flat&logo=python&logoColor=ffdd54) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=flat&logo=r&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=flat&logo=css3&logoColor=white) ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=flat&logo=dart&logoColor=white)
+# 📊 GitHub Stats:
+![](https://github-readme-stats.vercel.app/api/top-langs/?username=OmKulthe1&theme=transparent&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
 
 ---
+[![](https://visitcount.itsvg.in/api?id=OmKulthe1&icon=0&color=0)](https://visitcount.itsvg.in)
 
-## Local Development
-
-Requires **Node.js `>= 22.12.0`**.
-
-```bash
-npm install
-npm run dev        # Start local dev server
-npm run check      # Run Astro & TypeScript diagnostics
-npm run build      # Build static output to ./dist
-npm run preview    # Preview the built static site locally
-```
-
----
-
-## Deploying to Free GitHub Pages
-
-This project includes a ready-to-use GitHub Actions workflow at `.github/workflows/deploy.yml` and `public/.nojekyll`.
-
-1. **Create a public GitHub repository** (free GitHub Pages requires a public repo on the GitHub Free plan).
-   - For `https://<username>.github.io/`, name the repository `<username>.github.io`.
-   - For `https://<username>.github.io/<repo-name>/`, name the repository anything (e.g. `resume`).
-2. **Push this code to the `main` branch** (ensure `package-lock.json` is committed).
-   - `astro.config.mjs` automatically infers `site` and `base` inside GitHub Actions from `GITHUB_REPOSITORY`, or you can set `CUSTOM_SITE` and `CUSTOM_BASE` explicitly in `astro.config.mjs`.
-3. **Enable GitHub Pages in your repository**:
-   - Open **Settings → Pages**.
-   - Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. **Custom Domain (optional)**:
-   - Add your domain in **Settings → Pages → Custom domain** and create `public/CNAME` containing your domain name.
-
-Every push to `main` will automatically build and publish your updated static resume.
-
+<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
