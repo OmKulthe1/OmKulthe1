@@ -25,6 +25,15 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 22
-          # Astro static builds run completely free on public GitHub repositories.
-          # Remember to set Settings -> Pages -> Source to "GitHub Actions".
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
